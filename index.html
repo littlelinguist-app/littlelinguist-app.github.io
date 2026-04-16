@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Linguist – A New Phrase, Every Day</title>
+  <meta name="description" content="Learn a new phrase every day in Spanish, French, Portuguese, German, or Italian. Free iOS app with widget, daily quiz, and flashcards." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #0071e3;
+      --accent-dark: #0058b0;
+      --bg: #fff;
+      --text: #1d1d1f;
+      --secondary: #6e6e73;
+      --tertiary: #f5f5f7;
+      --border: #e5e5ea;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav .logo {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+    nav .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+    nav .nav-links a {
+      font-size: 14px;
+      color: var(--secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 100px 24px 80px;
+      background: linear-gradient(180deg, #f0f6ff 0%, #fff 100%);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      letter-spacing: 0.2px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      color: var(--text);
+      max-width: 800px;
+      margin: 0 auto 20px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: clamp(17px, 2vw, 21px);
+      color: var(--secondary);
+      max-width: 540px;
+      margin: 0 auto 40px;
+      line-height: 1.5;
+    }
+    .hero .cta-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--tertiary);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 500;
+      padding: 14px 28px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: #e8e8ed; }
+    .hero .sub-note {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #aeaeb2;
+    }
+
+    /* LANGUAGES */
+    .languages {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 48px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lang-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: var(--tertiary);
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .lang-chip .flag { font-size: 20px; }
+
+    /* FEATURES */
+    .features {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+    .section-label {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      text-align: center;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      color: var(--text);
+      margin-bottom: 56px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--tertiary);
+      border-radius: 20px;
+      padding: 32px 28px;
+    }
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    .feature-card h3 {
+      font-size: 19px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .feature-card p {
+      font-size: 15px;
+      color: var(--secondary);
+      line-height: 1.6;
+    }
+    .icon-blue { background: #e3f0ff; }
+    .icon-red { background: #ffe3e3; }
+    .icon-green { background: #e3f5e3; }
+    .icon-purple { background: #f0e3ff; }
+    .icon-orange { background: #fff0e3; }
+    .icon-teal { background: #e3f5f5; }
+
+    /* LEVELS */
+    .levels {
+      background: var(--tertiary);
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .levels-inner { max-width: 800px; margin: 0 auto; }
+    .level-chips {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+    .level-chip {
+      padding: 12px 24px;
+      border-radius: 100px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .level-basic { background: #d4e6c3; color: #2d5a1b; }
+    .level-intermediate { background: #fef3c7; color: #78540a; }
+    .level-advanced { background: #fde0d9; color: #8b2211; }
+    .levels p {
+      font-size: 17px;
+      color: var(--secondary);
+      margin-top: 24px;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* PREMIUM */
+    .premium {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .premium-card {
+      background: linear-gradient(135deg, #0071e3 0%, #0058b0 100%);
+      border-radius: 24px;
+      padding: 48px 40px;
+      color: #fff;
+    }
+    .premium-card h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .premium-card p {
+      font-size: 16px;
+      opacity: 0.85;
+      margin-bottom: 32px;
+    }
+    .premium-features {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      text-align: left;
+      margin-bottom: 36px;
+    }
+    .premium-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      opacity: 0.95;
+    }
+    .premium-features li::before {
+      content: "✓";
+      font-weight: 700;
+      font-size: 14px;
+      background: rgba(255,255,255,0.2);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .btn-white {
+      display: inline-block;
+      background: #fff;
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-white:hover { opacity: 0.9; }
+    .premium-note {
+      margin-top: 16px;
+      font-size: 13px;
+      opacity: 0.65;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: #aeaeb2;
+    }
+    footer a { color: #aeaeb2; text-decoration: none; margin: 0 12px; }
+    footer a:hover { color: var(--accent); }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000;
+        --text: #f5f5f7;
+        --secondary: #98989d;
+        --tertiary: #1c1c1e;
+        --border: #2c2c2e;
+      }
+      nav { background: rgba(0,0,0,0.85); }
+      .hero { background: linear-gradient(180deg, #001a33 0%, #000 100%); }
+      .btn-secondary { background: #2c2c2e; color: #f5f5f7; }
+      .btn-secondary:hover { background: #3a3a3c; }
+      .lang-chip { background: #1c1c1e; }
+      .levels { background: #0a0a0a; }
+      .level-basic { background: #1a2e12; color: #8ec86a; }
+      .level-intermediate { background: #2e2510; color: #f0c060; }
+      .level-advanced { background: #2e1410; color: #f07060; }
+      .icon-blue { background: #001a33; }
+      .icon-red { background: #330a0a; }
+      .icon-green { background: #0a2e0a; }
+      .icon-purple { background: #1a0a33; }
+      .icon-orange { background: #2e1a0a; }
+      .icon-teal { background: #0a2e2e; }
+    }
+
+    @media (max-width: 600px) {
+      .premium-features { grid-template-columns: 1fr; }
+      .premium-card { padding: 36px 24px; }
+      nav .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="/">Little Linguist</a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#premium">Premium</a></li>
+      <li><a href="https://littlelinguist-app.github.io/privacy/support/">Support</a></li>
+      <li><a href="https://littlelinguist-app.github.io/privacy/">Privacy</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">Now on the App Store</div>
+    <h1>A new phrase,<br><span>every single day.</span></h1>
+    <p>Build real language skills one phrase at a time — with a home screen widget, daily quiz, and flashcards.</p>
+    <div class="cta-group">
+      <a href="https://apps.apple.com/app/id6762304373" class="btn-primary">
+        Download on the App Store
+      </a>
+      <a href="#features" class="btn-secondary">
+        Learn more
+      </a>
+    </div>
+    <p class="sub-note">Free to download &nbsp;·&nbsp; iOS 18.0+ &nbsp;·&nbsp; No account required</p>
+  </section>
+
+  <!-- LANGUAGES -->
+  <div class="languages">
+    <div class="lang-chip"><span class="flag">🇪🇸</span> Spanish</div>
+    <div class="lang-chip"><span class="flag">🇫🇷</span> French</div>
+    <div class="lang-chip"><span class="flag">🇵🇹</span> Portuguese</div>
+    <div class="lang-chip"><span class="flag">🇩🇪</span> German</div>
+    <div class="lang-chip"><span class="flag">🇮🇹</span> Italian</div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <p class="section-label">Features</p>
+    <h2 class="section-title">Everything you need to<br>stay consistent</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon icon-blue">📅</div>
+        <h3>Daily Phrase</h3>
+        <p>A fresh, curated phrase every day across three difficulty levels — Basic, Intermediate, and Advanced.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-teal">📱</div>
+        <h3>Home Screen Widget</h3>
+        <p>See today's phrase without opening the app. Small and medium widget sizes, with beautiful colour themes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-purple">🧠</div>
+        <h3>Daily Quiz</h3>
+        <p>Test yourself on phrases you've already seen. A quick, satisfying quiz built fresh every day.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-red">❤️</div>
+        <h3>Favourites</h3>
+        <p>Save the phrases that stick with you and revisit them any time. Organised by difficulty.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-orange">🃏</div>
+        <h3>Flashcards</h3>
+        <p>Flip through your saved phrases to reinforce memory. The most effective way to make vocabulary stick.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon icon-green">🔥</div>
+        <h3>Streak Tracking</h3>
+        <p>Build a daily habit and watch your streak grow. A simple motivation to keep coming back.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEVELS -->
+  <section class="levels">
+    <div class="levels-inner">
+      <p class="section-label">Difficulty</p>
+      <h2 class="section-title">Learn at your own pace</h2>
+      <div class="level-chips">
+        <span class="level-chip level-basic">Basic</span>
+        <span class="level-chip level-intermediate">Intermediate</span>
+        <span class="level-chip level-advanced">Advanced</span>
+      </div>
+      <p>Switch difficulty any time. Your streak and favourites are always preserved.</p>
+    </div>
+  </section>
+
+  <!-- PREMIUM -->
+  <section class="premium" id="premium">
+    <div class="premium-card">
+      <h2>Go further with Premium</h2>
+      <p>Unlock the full Little Linguist experience for less than a coffee a month.</p>
+      <ul class="premium-features">
+        <li>Unlimited Favourites</li>
+        <li>Flashcard Practice</li>
+        <li>Larger Daily Quizzes</li>
+        <li>Widget Colour Themes</li>
+      </ul>
+      <a href="https://apps.apple.com/app/id6762304373" class="btn-white">Get Started Free</a>
+      <p class="premium-note">Cancel anytime · Manage in iOS Settings</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Little Linguist</p>
+    <p style="margin-top: 10px;">
+      <a href="https://littlelinguist-app.github.io/privacy/support/">Support</a>
+      <a href="https://littlelinguist-app.github.io/privacy/">Privacy Policy</a>
+    </p>
+  </footer>
+
+</body>
+</html>
